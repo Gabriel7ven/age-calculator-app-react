@@ -55,7 +55,7 @@ export default function App() {
       name: 'day',
       placeholder: 'DD', 
       min: 1, 
-      max: 31 
+      max: 31,
     },
     { label: 'Month', 
       type: 'number', 
@@ -63,7 +63,7 @@ export default function App() {
       name: 'month',
       placeholder: 'MM', 
       min: 1, 
-      max: 12 
+      max: 12,
     },
     { label: 'Year', 
       type: 'number', 
@@ -71,7 +71,7 @@ export default function App() {
       name: 'year', 
       placeholder: 'YYYY', 
       min: 1900, 
-      max: 2023 
+      max: String(new Date().getFullYear()),
     }, 
   ]
 
