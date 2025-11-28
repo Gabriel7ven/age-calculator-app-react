@@ -1,4 +1,4 @@
-import { useState } from 'react'
+// import { useState } from 'react'
 import './App.css'
 import Button from './components/button.jsx'
 
@@ -18,6 +18,22 @@ export function Form({children}){
         {children}
       </form>
     )
+}
+
+export function DisplayResult(){
+  return (
+    <div className="border-2 border-green-600 w-[380px] h-auto text-left mt-6">
+      <div className='bg-green-300'>
+        <p><span className='years mr-3'>--</span>years</p>
+      </div>
+      <div className='bg-green-200'>
+        <p><span className='months mr-3'>--</span>months</p>
+      </div>
+      <div className='bg-green-300'>
+        <p><span className='days mr-3'>--</span>days</p>
+      </div>
+    </div>
+  )
 }
 export default function App() {
   const fields = [
@@ -71,24 +87,15 @@ export default function App() {
             }
             <Button />
           </Form>
-          <div className="border-1 border-green-600 w-[380px] text-left">
-            <div className=''>
-              <p><span className='years mr-3'>--</span>years</p>
-            </div>
-            <div className=''>
-              <p><span className='months mr-3'>--</span>months</p>
-            </div>
-            <div className=''>
-              <p><span className='days mr-3'>--</span>days</p>
-            </div>
-          </div>
+
+          <DisplayResult />
         </div>
         
         
         
         <div class="attribution">
           Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-          Coded by <a href="#">Your Name Here</a>.
+          Coded by <a href="#">Gabriel Pereira dos Santos</a>.
         </div>
     </>
   )

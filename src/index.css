@@ -5,6 +5,9 @@
 :root {
   font-family: 'Poppins', sans-serif;
   color: brown;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   /* line-height: 1.5; */
   /* font-weight: 400; */
 
@@ -23,6 +26,7 @@ p {
   font-style:italic;
   font-size: 60px;
   color: black;
+  line-height: 5rem;
 }
 
 span {
