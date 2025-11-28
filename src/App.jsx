@@ -1,4 +1,4 @@
-// import { useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import Button from './components/button.jsx'
 
@@ -20,21 +20,33 @@ export function Form({children}){
     )
 }
 
-export function DisplayResult(){
+export function DisplayResult({calendar = {}}){
+  
+   // Example birth date: June 15, 1990
+  // let message = `Year: ${date.getFullYear()},\n Month: ${date.getMonth() + 1},\n Day: ${date.getDate()}
+  // \n\n Year: ${birthDate.getFullYear()},\n Month: ${birthDate.getMonth() + 1},\n Day: ${birthDate.getDate()}
+  // \n\n Years: ${date.getFullYear() - birthDate.getFullYear()},
+  // Months: ${date.getMonth() - birthDate.getMonth()},
+  // Days: ${date.getDate() - birthDate.getDate()}`;
+  //
+  // alert(message)
+
   return (
     <div className="border-2 border-green-600 w-[380px] h-auto text-left mt-6">
       <div className='bg-green-300'>
-        <p><span className='years mr-3'>--</span>years</p>
+        <p><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
       </div>
       <div className='bg-green-200'>
-        <p><span className='months mr-3'>--</span>months</p>
+        <p><span className='months mr-3'>{calendar.months ? calendar.months : '--'}</span>months</p>
       </div>
       <div className='bg-green-300'>
-        <p><span className='days mr-3'>--</span>days</p>
+        <p><span className='days mr-3'>{calendar.days ? calendar.days : '--'}</span>days</p>
       </div>
     </div>
   )
 }
+
+
 export default function App() {
   const fields = [
     { label: 'Day', 
@@ -62,10 +74,32 @@ export default function App() {
       max: 2023 
     }, 
   ]
+
+
+  const [calendar, setCalendar] = useState({})
+  
+  
+  
+
+  function handleCalculateAge(){
+    let date = new Date();
+    let birthDate = new Date();
+    let year = document.getElementById('year').value;
+    let month = document.getElementById('month').value - 1;
+    let day = document.getElementById('day').value;
+    birthDate = new Date(year, month, day);
+
+    // alert(year);
+    setCalendar({
+      years: date.getFullYear() - birthDate.getFullYear(),
+      months: date.getMonth() - birthDate.getMonth(),
+      days: date.getDate() - birthDate.getDate()
+    })
+    
+  }
   return (
     <>
         <div className='relative bg-orange-300 rounded-br-[100px] p-8 w-[550px] h-[400px] rounded-t-2xl rounded-bl-2xl'>
-        
           <Form>
             {
               fields.map(field => {
@@ -85,10 +119,10 @@ export default function App() {
                 )
               })
             }
-            <Button />
+            <Button onSubmit={handleCalculateAge} />
           </Form>
 
-          <DisplayResult />
+          <DisplayResult calendar={calendar}/>
         </div>
         
         
