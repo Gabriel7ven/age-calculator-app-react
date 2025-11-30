@@ -19,8 +19,29 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --purple: 500: hsl(259, 100%, 65%);
+  --red: hsl(0, 100%, 67%);
+
+
+
+  --white: hsl(0, 100%, 100%);
+  --grey-100: hsl(0, 0%, 94%);
+  --grey-200: hsl(0, 0%, 86%);
+  --grey-500: hsl(0, 1%, 44%);
+  --black: hsl(0, 0%, 0%);
 }
 
+body {
+  background-color: var(--grey-200);
+}
+
+label, input {
+  color: var(--black);
+}
+
+small {
+  color: var(--red);
+}
 p {
   font-weight: 800;
   font-style:italic;
@@ -31,6 +52,11 @@ p {
 
 span {
   color: hsl(259, 100%, 65%);
+}
+
+.attribution {
+  color: var(--black);
+  font-size: 0.8rem;
 }
 /* a {
   font-weight: 500;

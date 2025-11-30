@@ -5,7 +5,7 @@ import Button from './components/button.jsx'
 
 export function Field({children}){
     return (
-       <div className="border-2  border-yellow-600 grow flex flex-col">
+       <div className="border-2 w-10 border-transparent grow flex flex-col">
           {children}
        </div>
     )
@@ -14,7 +14,7 @@ export function Field({children}){
 export function Form({children}){
     return (
       <form onSubmit={(e) => e.preventDefault()}  
-        className="bg-gray-200 gap-5 flex justify-between max-w-95">
+        className="gap-5 flex flex max-w-95">
         {children}
       </form>
     )
@@ -22,14 +22,14 @@ export function Form({children}){
 
 export function DisplayResult({calendar = {}}){
   return (
-    <div className="border-2 border-green-600 max-w-95 h-auto text-left mt-6">
-      <div className='bg-green-300'>
+    <div className="border-2 border-transparent max-w-95 h-auto text-left mt-6">
+      <div className='bg-transparent'>
         <p><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
       </div>
-      <div className='bg-green-200'>
+      <div className='bg-transparent'>
         <p><span className='months mr-3'>{calendar.months ? calendar.months : '--'}</span>months</p>
       </div>
-      <div className='bg-green-300'>
+      <div className='bg-transparent'>
         <p><span className='days mr-3'>{calendar.days ? calendar.days : '--'}</span>days</p>
       </div>
     </div>
@@ -39,7 +39,7 @@ export function DisplayResult({calendar = {}}){
 
 export function Main({children}){
   return(
-      <main className='relative bg-orange-300 rounded-br-[100px] p-8 max-w-[550px] max-h-[400px] rounded-t-2xl rounded-bl-2xl'>
+      <main className='shadow relative bg-white rounded-br-[100px] p-8 max-w-[550px] min-h-[400px] rounded-t-2xl rounded-bl-2xl'>
         {children}
       </main>
 
@@ -54,6 +54,13 @@ export function Footer(){
     </div>
   )
 }
+
+
+export function SmallText(){
+  return (
+    <small></small>
+  )
+}
 export default function App() {
   const fields = [
     { label: 'Day', 
@@ -63,6 +70,7 @@ export default function App() {
       placeholder: 'DD', 
       min: 1, 
       max: 31,
+      errorMessage: "",
     },
     { label: 'Month', 
       type: 'number', 
@@ -71,6 +79,7 @@ export default function App() {
       placeholder: 'MM', 
       min: 1, 
       max: 12,
+      errorMessage: "",
     },
     { label: 'Year', 
       type: 'number', 
@@ -78,14 +87,16 @@ export default function App() {
       name: 'year', 
       placeholder: 'YYYY', 
       min: 1900, 
-      max: String(new Date().getFullYear()),
+      max: Number(new Date().getFullYear()),
+      errorMessage: "",
     }, 
   ]
 
   const [calendar, setCalendar] = useState({})
+  const [errorMessage, setErrorMessage] = useState({})
 
   function handleCalculateAge(){ 
-    setCalendar({})  
+    // setCalendar({})  
     let year = Number(document.getElementById('year').value);
     let month = Number(document.getElementById('month').value);
     let day = Number(document.getElementById('day').value);
@@ -94,15 +105,36 @@ export default function App() {
     let birthDate = new Date(year, month-1, day); // passando o mês como um índice
     
     let mon = month
+    let dayMessage = ''
+    let monthMessage = ''
+    let yearMessage = ''
+    let displayResult = true
 
-    if(year < 1900 ||
-       month < 1 || month > 12 ||
+    if(!day){
+      dayMessage = "This field is required"
+    }else if(mon === birthDate.getMonth() ||
        day < 1 || day > 31){
-        return
-      }
-      else if(mon === birthDate.getMonth()){
-        alert("O dia que você forneceu é maior do que a quantidade de dias do mês especificado")
-      }
+      dayMessage = "Must be a valid date"  // day errorMessage
+    }
+    
+    if(!month){
+      monthMessage = "This field is required"
+    }else if(month < 1 || month > 12){
+      monthMessage = "Must be a valid month" // month errorMessage
+    }
+
+    if(!year){
+      yearMessage = "This field is required"
+    }else if(year > todayDate.getFullYear()){
+      yearMessage = "Must be in the past"   // year errorMessage
+    }
+
+    // if(dayMessage || monthMessage || yearMessage){
+    //   displayResult = false
+    // }
+
+    
+
 
     const diffYears = todayDate.getFullYear() - birthDate.getFullYear();
     const diffMonths = todayDate.getMonth() - birthDate.getMonth();
@@ -128,12 +160,23 @@ export default function App() {
         totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
       }
     }
+    
+    setErrorMessage({
+      day: dayMessage,
+      month: monthMessage,
+      year: yearMessage,
+    })
 
-    setCalendar({
+    if(dayMessage || monthMessage || yearMessage){
+      setCalendar({})
+    }else{
+      setCalendar({
       years: totalYears,
       months: totalMonths,
       days: totalDays
     })
+    }
+    
     
   }
   return (
@@ -144,17 +187,18 @@ export default function App() {
               fields.map(field => {
                 return (
                   <Field key={field.id}>
-                    <label for={field.id} className="bg-green-200 flex mb-1 font-semibold">{field.label.toUpperCase()}</label>
+                    <label for={field.id} className="bg-transparent flex mb-1 font-semibold">{field.label.toUpperCase()}</label>
                     <input 
                       type={field.type} 
                       id={field.id} 
                       name={field.name} 
                       placeholder={field.placeholder} 
-                      min={field.min} 
-                      max={field.max} 
-                      className="p-2 bg-red-200 border-2 border-gray-500 rounded-sm"
-                      required
+                      // min={field.min} 
+                      // max={field.max} 
+                      className="p-2 bg-transparent border-2 border-gray-500 rounded-sm"
+                      // required
                     />
+                    <small className="text-[10px]">{errorMessage[field.id]}</small>
                   </Field>
                 )
               })
