@@ -79,21 +79,62 @@ export default function App() {
   const [calendar, setCalendar] = useState({})
   
   
-  
+ 
 
-  function handleCalculateAge(){
-    let date = new Date();
-    let birthDate = new Date();
-    let year = document.getElementById('year').value;
-    let month = document.getElementById('month').value - 1;
-    let day = document.getElementById('day').value;
-    birthDate = new Date(year, month, day);
+  function handleCalculateAge(){ 
+    setCalendar({})  
+    let year = Number(document.getElementById('year').value);
+    let month = Number(document.getElementById('month').value);
+    let day = Number(document.getElementById('day').value);
+    
+    let todayDate = new Date();
+    let birthDate = new Date(year, month-1, day); // passando o mês como um índice
+    
+    let mon = month
 
-    // alert(year);
+    if(year < 1900 ||
+       month < 1 || month > 12 ||
+       day < 1 || day > 31){
+        return
+      }
+      else if(mon === birthDate.getMonth()){
+        alert("O dia que você forneceu é maior do que a quantidade de dias do mês especificado")
+      }
+
+    const diffYears = todayDate.getFullYear() - birthDate.getFullYear();
+    const diffMonths = todayDate.getMonth() - birthDate.getMonth();
+    const diffDays = todayDate.getDate() - birthDate.getDate();
+    // alert(diffMonths)
+    let totalYears = diffYears
+    let totalMonths = diffMonths
+    let totalDays = diffDays
+
+    let lastDayPastMonth = new Date(todayDate.getFullYear(),todayDate.getMonth(),0).getDate()
+    
+    if(diffMonths < 0){
+      totalYears = diffYears - 1;
+      totalMonths = 12 - Math.abs(diffMonths); // ciclo de 12 meses menos a differença em valor absoluto
+      if(diffDays < 0){
+        totalMonths -= 1; // perde mais um mês
+        totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
+      }
+    }
+
+    if(diffMonths === 0){
+      if(diffDays < 0){
+        totalYears -= 1;
+        totalMonths = 11;
+        totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
+
+          //   alert(`lastDayPastMonth: ${lastDayPastMonth}\n
+          // birthDate: ${birthDate.getDate()}\n
+          // totalDays: ${totalDays}`)
+      }
+    }
     setCalendar({
-      years: date.getFullYear() - birthDate.getFullYear(),
-      months: date.getMonth() - birthDate.getMonth(),
-      days: date.getDate() - birthDate.getDate()
+      years: totalYears,
+      months: totalMonths,
+      days: totalDays
     })
     
   }
@@ -114,6 +155,7 @@ export default function App() {
                       min={field.min} 
                       max={field.max} 
                       className="p-2 bg-orange-100 border-2 border-gray-500 rounded-sm"
+                      required
                     />
                   </Field>
                 )
