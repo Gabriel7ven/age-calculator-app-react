@@ -5,7 +5,7 @@ import Button from './components/button.jsx'
 
 export function Field({children}){
     return (
-       <div className="border-2 grow flex flex-col">
+       <div className="border-2  border-yellow-600 grow flex flex-col">
           {children}
        </div>
     )
@@ -14,23 +14,13 @@ export function Field({children}){
 export function Form({children}){
     return (
       <form onSubmit={(e) => e.preventDefault()}  
-        className="bg-gray-200 gap-5 flex justify-between w-[380px]">
+        className="bg-gray-200 gap-5 flex justify-between max-w-[380px]">
         {children}
       </form>
     )
 }
 
 export function DisplayResult({calendar = {}}){
-  
-   // Example birth date: June 15, 1990
-  // let message = `Year: ${date.getFullYear()},\n Month: ${date.getMonth() + 1},\n Day: ${date.getDate()}
-  // \n\n Year: ${birthDate.getFullYear()},\n Month: ${birthDate.getMonth() + 1},\n Day: ${birthDate.getDate()}
-  // \n\n Years: ${date.getFullYear() - birthDate.getFullYear()},
-  // Months: ${date.getMonth() - birthDate.getMonth()},
-  // Days: ${date.getDate() - birthDate.getDate()}`;
-  //
-  // alert(message)
-
   return (
     <div className="border-2 border-green-600 w-[380px] h-auto text-left mt-6">
       <div className='bg-green-300'>
@@ -47,6 +37,23 @@ export function DisplayResult({calendar = {}}){
 }
 
 
+export function Main({children}){
+  return(
+      <main className='relative bg-orange-300 rounded-br-[100px] p-8 w-[550px] h-[400px] rounded-t-2xl rounded-bl-2xl'>
+        {children}
+      </main>
+
+  )
+}
+
+export function Footer(){
+  return (
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Gabriel Pereira dos Santos</a>.
+    </div>
+  )
+}
 export default function App() {
   const fields = [
     { label: 'Day', 
@@ -75,18 +82,14 @@ export default function App() {
     }, 
   ]
 
-
   const [calendar, setCalendar] = useState({})
-  
-  
- 
 
   function handleCalculateAge(){ 
     setCalendar({})  
     let year = Number(document.getElementById('year').value);
     let month = Number(document.getElementById('month').value);
     let day = Number(document.getElementById('day').value);
-    
+
     let todayDate = new Date();
     let birthDate = new Date(year, month-1, day); // passando o mês como um índice
     
@@ -104,7 +107,6 @@ export default function App() {
     const diffYears = todayDate.getFullYear() - birthDate.getFullYear();
     const diffMonths = todayDate.getMonth() - birthDate.getMonth();
     const diffDays = todayDate.getDate() - birthDate.getDate();
-    // alert(diffMonths)
     let totalYears = diffYears
     let totalMonths = diffMonths
     let totalDays = diffDays
@@ -119,18 +121,14 @@ export default function App() {
         totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
       }
     }
-
     if(diffMonths === 0){
       if(diffDays < 0){
         totalYears -= 1;
         totalMonths = 11;
         totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
-
-          //   alert(`lastDayPastMonth: ${lastDayPastMonth}\n
-          // birthDate: ${birthDate.getDate()}\n
-          // totalDays: ${totalDays}`)
       }
     }
+
     setCalendar({
       years: totalYears,
       months: totalMonths,
@@ -140,7 +138,7 @@ export default function App() {
   }
   return (
     <>
-        <div className='relative bg-orange-300 rounded-br-[100px] p-8 w-[550px] h-[400px] rounded-t-2xl rounded-bl-2xl'>
+      <Main>
           <Form>
             {
               fields.map(field => {
@@ -154,7 +152,7 @@ export default function App() {
                       placeholder={field.placeholder} 
                       min={field.min} 
                       max={field.max} 
-                      className="p-2 bg-orange-100 border-2 border-gray-500 rounded-sm"
+                      className="p-2 bg-red-200 border-2 border-gray-500 rounded-sm"
                       required
                     />
                   </Field>
@@ -163,16 +161,9 @@ export default function App() {
             }
             <Button onSubmit={handleCalculateAge} />
           </Form>
-
           <DisplayResult calendar={calendar}/>
-        </div>
-        
-        
-        
-        <div class="attribution">
-          Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-          Coded by <a href="#">Gabriel Pereira dos Santos</a>.
-        </div>
+        </Main>
+        <Footer />
     </>
   )
 }
