@@ -14,7 +14,7 @@ export function Field({children}){
 export function Form({children}){
     return (
       <form onSubmit={(e) => e.preventDefault()}  
-        className="bg-gray-200 gap-5 flex justify-between max-w-[380px]">
+        className="bg-gray-200 gap-5 flex justify-between max-w-95">
         {children}
       </form>
     )
@@ -22,7 +22,7 @@ export function Form({children}){
 
 export function DisplayResult({calendar = {}}){
   return (
-    <div className="border-2 border-green-600 w-[380px] h-auto text-left mt-6">
+    <div className="border-2 border-green-600 max-w-95 h-auto text-left mt-6">
       <div className='bg-green-300'>
         <p><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
       </div>
@@ -39,7 +39,7 @@ export function DisplayResult({calendar = {}}){
 
 export function Main({children}){
   return(
-      <main className='relative bg-orange-300 rounded-br-[100px] p-8 w-[550px] h-[400px] rounded-t-2xl rounded-bl-2xl'>
+      <main className='relative bg-orange-300 rounded-br-[100px] p-8 max-w-[550px] max-h-[400px] rounded-t-2xl rounded-bl-2xl'>
         {children}
       </main>
 
