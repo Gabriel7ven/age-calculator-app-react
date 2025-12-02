@@ -14,7 +14,7 @@ export function Field({children}){
 export function Form({children}){
     return (
       <form onSubmit={(e) => e.preventDefault()}  
-        className="gap-5 flex flex max-w-95">
+        className="gap-5 flex max-w-95">
         {children}
       </form>
     )
@@ -39,7 +39,7 @@ export function DisplayResult({calendar = {}}){
 
 export function Main({children}){
   return(
-      <main className='shadow relative bg-white rounded-br-[100px] p-8 max-w-[550px] min-h-[400px] rounded-t-2xl rounded-bl-2xl'>
+      <main className='m-auto  shadow relative bg-white rounded-br-[100px] p-8 max-w-[550px] min-h-[400px] rounded-t-2xl rounded-bl-2xl'>
         {children}
       </main>
 
@@ -48,14 +48,18 @@ export function Main({children}){
 
 export function Footer(){
   return (
-    <div class="attribution">
+    <div className="absolute">
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
       Coded by <a href="#">Gabriel Pereira dos Santos</a>.
     </div>
   )
 }
 
-
+export function Layout({ children }){
+  return (
+    <div className='bg-orange-200 w-full h-screen'>{children}</div>
+  )
+}
 export function SmallText(){
   return (
     <small></small>
@@ -70,7 +74,6 @@ export default function App() {
       placeholder: 'DD', 
       min: 1, 
       max: 31,
-      errorMessage: "",
     },
     { label: 'Month', 
       type: 'number', 
@@ -79,7 +82,6 @@ export default function App() {
       placeholder: 'MM', 
       min: 1, 
       max: 12,
-      errorMessage: "",
     },
     { label: 'Year', 
       type: 'number', 
@@ -88,12 +90,12 @@ export default function App() {
       placeholder: 'YYYY', 
       min: 1900, 
       max: Number(new Date().getFullYear()),
-      errorMessage: "",
     }, 
   ]
 
   const [calendar, setCalendar] = useState({})
-  const [errorMessage, setErrorMessage] = useState({})
+  const [errorMessages, seterrorMessages] = useState({})
+  const [isValidDate, setIsValidDate] = useState(true)
 
   function handleCalculateAge(){ 
     // setCalendar({})  
@@ -142,34 +144,36 @@ export default function App() {
     let totalYears = diffYears
     let totalMonths = diffMonths
     let totalDays = diffDays
-
+    
     let lastDayPastMonth = new Date(todayDate.getFullYear(),todayDate.getMonth(),0).getDate()
+    
     
     if(diffMonths < 0){
       totalYears = diffYears - 1;
       totalMonths = 12 - Math.abs(diffMonths); // ciclo de 12 meses menos a differença em valor absoluto
-      if(diffDays < 0){
-        totalMonths -= 1; // perde mais um mês
-        totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
-      }
     }
     if(diffMonths === 0){
       if(diffDays < 0){
-        totalYears -= 1;
         totalMonths = 11;
-        totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
       }
     }
+
+    if(diffDays < 0){
+        totalMonths -= 1; // perde mais um mês
+        totalDays = (lastDayPastMonth - birthDate.getDate()) + todayDate.getDate()
+      }
     
-    setErrorMessage({
+    seterrorMessages({
       day: dayMessage,
       month: monthMessage,
       year: yearMessage,
     })
 
     if(dayMessage || monthMessage || yearMessage){
+      setIsValidDate(false)
       setCalendar({})
     }else{
+      setIsValidDate(true)
       setCalendar({
       years: totalYears,
       months: totalMonths,
@@ -177,37 +181,39 @@ export default function App() {
     })
     }
     
-    
+    // alert(errorMessages)
   }
   return (
     <>
-      <Main>
-          <Form>
-            {
-              fields.map(field => {
-                return (
-                  <Field key={field.id}>
-                    <label for={field.id} className="bg-transparent flex mb-1 font-semibold">{field.label.toUpperCase()}</label>
-                    <input 
-                      type={field.type} 
-                      id={field.id} 
-                      name={field.name} 
-                      placeholder={field.placeholder} 
-                      // min={field.min} 
-                      // max={field.max} 
-                      className="p-2 bg-transparent border-2 border-gray-500 rounded-sm"
-                      // required
-                    />
-                    <small className="text-[10px]">{errorMessage[field.id]}</small>
-                  </Field>
-                )
-              })
-            }
-            <Button onSubmit={handleCalculateAge} />
-          </Form>
-          <DisplayResult calendar={calendar}/>
-        </Main>
-        <Footer />
+      <Layout>
+        <Main>
+            <Form>
+              {
+                fields.map(field => {
+                  return (
+                    <Field key={field.id}>
+                      <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold`}>{field.label.toUpperCase()}</label>
+                      <input 
+                        type={field.type} 
+                        id={field.id} 
+                        name={field.name} 
+                        placeholder={field.placeholder} 
+                        // min={field.min} 
+                        // max={field.max} 
+                        className={`p-2 bg-transparent border-2 ${isValidDate ? 'border-gray-500' : 'border-red-400'} rounded-sm text-black font-semibold`}
+                        // required
+                      />
+                      <small className="text-[10px]">{errorMessages[field.id]}</small>
+                    </Field>
+                  )
+                })
+              }
+              <Button onSubmit={handleCalculateAge} />
+            </Form>
+            <DisplayResult calendar={calendar}/>
+          </Main>
+          <Footer />
+        </Layout>
     </>
   )
 }

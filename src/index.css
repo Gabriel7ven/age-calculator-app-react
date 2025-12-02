@@ -6,8 +6,7 @@
   font-family: 'Poppins', sans-serif;
   color: brown;
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+
   /* line-height: 1.5; */
   /* font-weight: 400; */
 
@@ -35,9 +34,9 @@ body {
   background-color: var(--grey-200);
 }
 
-label, input {
+/* label, input {
   color: var(--black);
-}
+} */
 
 small {
   color: var(--red);
