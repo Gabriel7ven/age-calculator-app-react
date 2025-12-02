@@ -3,10 +3,7 @@
 
 
 :root {
-  font-family: 'Poppins', sans-serif;
   color: brown;
-  box-sizing: border-box;
-
   /* line-height: 1.5; */
   /* font-weight: 400; */
 
@@ -30,8 +27,10 @@
   --black: hsl(0, 0%, 0%);
 }
 
+
 body {
-  background-color: var(--grey-200);
+  background-color: yellow;
+  font-family: 'Poppins', sans-serif;
 }
 
 /* label, input {
@@ -41,13 +40,13 @@ body {
 small {
   color: var(--red);
 }
-p {
+/* p {
   font-weight: 800;
   font-style:italic;
   font-size: 60px;
   color: black;
   line-height: 5rem;
-}
+} */
 
 span {
   color: hsl(259, 100%, 65%);
