@@ -83,7 +83,7 @@ export function Footer(){
 
 export function Layout({ children }){
   return (
-    <div className='bg-transparent w-full h-screen flex flex-col'>{children}</div>
+    <div className='fixed bg-transparent w-full h-screen flex flex-col'>{children}</div>
   )
 }
 
