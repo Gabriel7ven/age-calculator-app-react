@@ -1,0 +1,117 @@
+
+
+export function Field({children}){
+    return (
+       <div className="relative border-2 w-10 border-transparent grow flex flex-col">
+          {children}
+       </div>
+    )
+}
+
+export function Fields({fields, isValidDate, errorMessages}){
+  return (
+    <div className='relative flex gap-5'>
+       {
+        fields.map(field => {
+          return (
+            <Field key={field.id}>
+              <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold`}>{field.label.toUpperCase()}</label>
+              <input 
+                type={field.type} 
+                id={field.id} 
+                name={field.name} 
+                placeholder={field.placeholder} 
+                min={field.min} 
+                max={field.max} 
+                className={`outline-none p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-semibold hover:cursor-pointer`}
+                // required
+              />
+              <div className="relative bg-transparent flex">
+              <small className="absolute bg-transparent text-[8px] italic">{errorMessages[field.id]}</small>
+              </div>
+            </Field>
+          )
+        })
+      }
+    </div>
+  )
+}
+
+
+export function Form({children}){
+    return (
+      <form onSubmit={(e) => e.preventDefault()}  
+        className="gap-6 flex flex-col max-w-80">
+        {children}
+      </form>
+    )
+}
+
+export function DisplayResult({calendar = {}}){
+  return (
+    <div className="bg-transparent mt-10 border-2 border-transparent max-w-95 h-auto text-left mt-6">
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
+      </div>
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='months mr-3'>{calendar.months ? calendar.months : '--'}</span>months</p>
+      </div>
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='days mr-3'>{calendar.days ? calendar.days : '--'}</span>days</p>
+      </div>
+    </div>
+  )
+}
+// shadow-xl/30
+
+export function Main({children}){
+  return(
+      <main className='shadow-xl/30 backdrop-blur-grayscale relative m-auto  w-[350px] relative bg-white rounded-br-[100px] p-5 sm:p-8 sm:w-125  rounded-t-2xl rounded-bl-2xl sm:min-h-[400px]'>
+        {children}
+      </main>
+
+  )
+}
+
+export function Footer(){
+  return (
+    <div className="absolute bottom-0  text-xs text-center text-gray-500">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Gabriel Pereira dos Santos</a>.
+    </div>
+  )
+}
+
+export function Layout({ children }){
+  return (
+    <div className='bg-transparent w-full h-screen flex'>{children}</div>
+  )
+}
+export function SmallText(){
+  return (
+    <small></small>
+  )
+}
+
+
+export function HorizontalLine(){
+  return (
+    <div className=" absolute top-35 border-b-1 border-gray-300 w-77 h-1 sm:w-100"></div>
+  )
+}
+
+
+export function Button({onSubmit}){
+
+    return (
+        <div className='bg-transparent flex justify-center'>
+            <button 
+                type="submit" 
+                className='z-1 bg-violet-800 rounded-full p-4  hover:bg-violet-900 active:bg-black sm:mt-8 sm:absolute sm:right-8 sm:top-20 hover:cursor-pointer'
+                onClick={onSubmit}
+                >
+                <img src="src/assets/images/icon-arrow.svg" alt="arrow icon" className="w-5 h-5 sm:w-8 sm:h-8"/>
+            </button> 
+        </div>
+    )
+}
