@@ -10,10 +10,6 @@ import { DisplayResult } from './components/components.jsx'
 
 
 
-
-
-
-
 export default function App() {
   const fields = [
     { label: 'Day', 
@@ -47,7 +43,6 @@ export default function App() {
   const [isValidDate, setIsValidDate] = useState(true)
 
   function handleCalculateAge(){ 
-    // setCalendar({})  
     let year = Number(document.getElementById('year').value);
     let month = Number(document.getElementById('month').value);
     let day = Number(document.getElementById('day').value);
@@ -78,9 +73,6 @@ export default function App() {
     }else if(year > todayDate.getFullYear()){
       yearMessage = "Must be in the past"   // year errorMessage
     }
-
-    
-
 
     const diffYears = todayDate.getFullYear() - birthDate.getFullYear();
     const diffMonths = todayDate.getMonth() - birthDate.getMonth();
@@ -131,8 +123,6 @@ export default function App() {
       days: totalDays
     })
     }
-    
-    // alert(errorMessages)
   }
   return (
     <>

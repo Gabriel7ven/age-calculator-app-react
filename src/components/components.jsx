@@ -69,7 +69,6 @@ export function Main({children}){
       <main className='shadow-xl/30 backdrop-blur-grayscale relative m-auto  w-[350px] relative bg-white rounded-br-[100px] p-5 sm:p-8 sm:w-125  rounded-t-2xl rounded-bl-2xl sm:min-h-[400px]'>
         {children}
       </main>
-
   )
 }
 
@@ -87,6 +86,7 @@ export function Layout({ children }){
     <div className='bg-transparent w-full h-screen flex'>{children}</div>
   )
 }
+
 export function SmallText(){
   return (
     <small></small>
