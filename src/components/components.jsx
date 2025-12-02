@@ -15,7 +15,7 @@ export function Fields({fields, isValidDate, errorMessages}){
         fields.map(field => {
           return (
             <Field key={field.id}>
-              <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold`}>{field.label.toUpperCase()}</label>
+              <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold text-[11px] text-gray-500 tracking-[3px]`}>{field.label.toUpperCase()}</label>
               <input 
                 type={field.type} 
                 id={field.id} 
@@ -49,7 +49,7 @@ export function Form({children}){
 
 export function DisplayResult({calendar = {}}){
   return (
-    <div className="bg-transparent mt-10 border-2 border-transparent max-w-95 h-auto text-left mt-6">
+    <div className="bg-transparent mt-7 border-2 border-transparent max-w-95 h-auto text-left mt-6">
       <div className='bg-transparent'>
         <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
       </div>
