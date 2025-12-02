@@ -7,7 +7,7 @@ import { Fields } from './components/components.jsx'
 import { Button } from './components/components.jsx'
 import { HorizontalLine } from './components/components.jsx'
 import { DisplayResult } from './components/components.jsx'
-
+import { Footer } from './components/components.jsx'
 
 
 export default function App() {
@@ -139,7 +139,7 @@ export default function App() {
             </Form>
             <DisplayResult calendar={calendar}/>
           </Main>
-          {/* <Footer /> */}
+          <Footer />
         </Layout>
     </>
   )

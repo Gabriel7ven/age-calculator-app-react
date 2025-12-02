@@ -74,16 +74,16 @@ export function Main({children}){
 
 export function Footer(){
   return (
-    <div className="absolute bottom-0  text-xs text-center text-gray-500">
-      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-      Coded by <a href="#">Gabriel Pereira dos Santos</a>.
+    <div className="text-xs text-center text-gray-500 mb-5">
+      <p className='text-white'>Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. </p>
+      <p className='text-white'>Coded by <a href="https://www.linkedin.com/in/gabrie7santos/" target="_blank" className='underline underline-offset-5 hover:font-semibold'>Gabriel Pereira dos Santos</a>.</p>
     </div>
   )
 }
 
 export function Layout({ children }){
   return (
-    <div className='bg-transparent w-full h-screen flex'>{children}</div>
+    <div className='bg-transparent w-full h-screen flex flex-col'>{children}</div>
   )
 }
 
