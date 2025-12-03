@@ -23,7 +23,7 @@ export function Fields({fields, isValidDate, errorMessages}){
                 placeholder={field.placeholder} 
                 min={field.min} 
                 max={field.max} 
-                className={`outline-none p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-extrabold hover:cursor-pointer`}
+                className={`p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-extrabold hover:cursor-pointer`}
                 // required
               />
               <div className="relative bg-transparent flex">
