@@ -1,4 +1,6 @@
 
+import { useState } from 'react'
+
 
 export function Field({children}){
     return (
@@ -38,26 +40,30 @@ export function Fields({fields, isValidDate, errorMessages}){
 }
 
 
-export function Form({children}){
+export function Form({children, onChangeKey}){
     return (
-      <form onSubmit={(e) => e.preventDefault()}  
+      <form onSubmit={(e) => {
+          e.preventDefault()
+          onChangeKey()
+      }}
         className="gap-6 flex flex-col max-w-80">
         {children}
       </form>
     )
 }
 
-export function DisplayResult({calendar = {}}){
+export function DisplayResult({calendar = {}, key}){
+  
   return (
     <div className="bg-transparent mt-7 border-2 border-transparent max-w-95 h-auto text-left mt-6">
       <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='years mr-3'>{calendar.years ? calendar.years : '--'}</span>years</p>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span key={key} className={`${calendar.years ? 'animate' : ''} mr-3`}> {calendar.years ? calendar.years : '--'}</span>years</p>
       </div>
       <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='months mr-3'>{calendar.months ? calendar.months : '--'}</span>months</p>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span  className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.months ? calendar.months : '--'}</span>months</p>
       </div>
       <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className='days mr-3'>{calendar.days ? calendar.days : '--'}</span>days</p>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.days ? calendar.days : '--'}</span>days</p>
       </div>
     </div>
   )
@@ -65,6 +71,7 @@ export function DisplayResult({calendar = {}}){
 // shadow-xl/30
 
 export function Main({children}){
+  
   return(
       <main className='shadow-xl/30 backdrop-blur-grayscale relative m-auto  w-[350px] relative bg-white rounded-br-[100px] p-5 sm:p-8 sm:w-125  rounded-t-2xl rounded-bl-2xl sm:min-h-[400px]'>
         {children}
@@ -96,18 +103,17 @@ export function SmallText(){
 
 export function HorizontalLine(){
   return (
-    <div className=" absolute top-35 border-b-1 border-gray-300 w-77 h-1 sm:w-100"></div>
+    <div className=" absolute top-33 sm:top-30 border-b-1 border-gray-300 w-77 h-1 sm:w-100"></div>
   )
 }
 
 
 export function Button({onSubmit}){
-
     return (
         <div className='bg-transparent flex justify-center'>
             <button 
                 type="submit" 
-                className='z-1 bg-violet-800 rounded-full p-4  hover:bg-violet-900 active:bg-black sm:mt-8 sm:absolute sm:right-8 sm:top-20 hover:cursor-pointer'
+                className='z-1 bg-violet-800 rounded-full p-4  hover:bg-violet-900 active:bg-black sm:mt-4 sm:absolute sm:right-8 sm:top-20 hover:cursor-pointer'
                 onClick={onSubmit}
                 >
                 <img src="icon-arrow.svg" alt="arrow icon" className="w-5 h-5 sm:w-8 sm:h-8"/>

@@ -52,6 +52,22 @@ span {
   font-size: 0.8rem;
 }
 
+.animate {
+  animation-duration: 1s;
+  animation-name: see;
+}
+
+
+
+@keyframes see {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 
 @keyframes gradient {
 	0% {
