@@ -1,7 +1,4 @@
 
-import { useState } from 'react'
-
-
 export function Field({children}){
     return (
        <div className="relative border-2 w-10 border-transparent grow flex flex-col">
@@ -17,13 +14,14 @@ export function Fields({fields, isValidDate, errorMessages}){
         fields.map(field => {
           return (
             <Field key={field.id}>
-              <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold text-[11px] text-gray-500 tracking-[3px]`}>{field.label.toUpperCase()}</label>
+              <label for={field.id} className={`${isValidDate ? 'text-black' : 'text-red-500'} bg-transparent flex mb-1 font-semibold text-[10px] text-gray-500 tracking-[3px]`}>{field.label.toUpperCase()}</label>
               <input 
                 type={field.type} 
                 id={field.id} 
                 name={field.name} 
                 placeholder={field.placeholder} 
                 min={field.min} 
+                
                 max={field.max} 
                 className={`p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-extrabold hover:cursor-pointer`}
                 // required
