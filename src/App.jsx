@@ -34,7 +34,7 @@ export default function App() {
       name: 'year', 
       placeholder: 'YYYY', 
       min: 1900, 
-      // max: Number(new Date().getFullYear()),
+      max: Number(new Date().getFullYear()),
     }, 
   ]
 
@@ -42,7 +42,9 @@ export default function App() {
   const [errorMessages, seterrorMessages] = useState({})
   const [isValidDate, setIsValidDate] = useState(true)
   const [key, setKey] = useState(1)
+  
 
+  // Event handler facilitate CSS transitions for the numbers in the results display
   function handleChangeKey(){
     setKey(key+1)
   }
@@ -53,7 +55,7 @@ export default function App() {
     let day = Number(document.getElementById('day').value);
 
     let todayDate = new Date();
-    let birthDate = new Date(year, month-1, day); // passando o mês como um índice
+    let birthDate = new Date(year, month-1, day); // Treating the month as an index
     
     let mon = month
     let dayMessage = ''
@@ -95,7 +97,7 @@ export default function App() {
     
     if(diffMonths < 0){
       totalYears -= 1;
-      totalMonths = 12 - Math.abs(diffMonths); // ciclo de 12 meses menos a differença em valor absoluto
+      totalMonths = 12 - Math.abs(diffMonths); 
       if(diffDays < 0){
         totalMonths -= 1
       }

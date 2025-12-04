@@ -1,4 +1,17 @@
 
+
+export function Form({children, onChangeKey}){
+    return (
+      <form onSubmit={(e) => {
+          e.preventDefault()
+          onChangeKey()
+      }}
+        className="gap-6 flex flex-col max-w-80">
+        {children}
+      </form>
+    )
+}
+
 export function Field({children}){
     return (
        <div className="relative border-2 w-10 border-transparent grow flex flex-col">
@@ -23,7 +36,7 @@ export function Fields({fields, isValidDate, errorMessages}){
                 min={field.min} 
                 max={field.max} 
                 className={`p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-extrabold hover:cursor-pointer`}
-                // required
+                required
               />
               <div className="relative bg-transparent flex">
               <small className="absolute bg-transparent text-[8px] italic">{errorMessages[field.id]}</small>
@@ -37,17 +50,6 @@ export function Fields({fields, isValidDate, errorMessages}){
 }
 
 
-export function Form({children, onChangeKey}){
-    return (
-      <form onSubmit={(e) => {
-          e.preventDefault()
-          onChangeKey()
-      }}
-        className="gap-6 flex flex-col max-w-80">
-        {children}
-      </form>
-    )
-}
 
 export function DisplayResult({calendar = {}, key}){
   
@@ -113,7 +115,7 @@ export function Button({onSubmit}){
                 className='z-1 bg-violet-800 rounded-full p-4  hover:bg-violet-900 active:bg-black sm:mt-4 sm:absolute sm:right-8 sm:top-20 hover:cursor-pointer'
                 onClick={onSubmit}
                 >
-                <img src="icon-arrow.svg" alt="arrow icon" className="w-5 h-5 sm:w-8 sm:h-8"/>
+                <img src="icon-arrow.svg" alt="arrow icon" aria-label="Botão de submeter formulário" className="w-5 h-5 sm:w-8 sm:h-8"/>
             </button> 
         </div>
     )
