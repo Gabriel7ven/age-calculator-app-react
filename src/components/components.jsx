@@ -67,7 +67,7 @@ export function DisplayResult({calendar = {}, key}){
     </div>
   )
 }
-// shadow-xl/30
+
 
 export function Main({children}){
   

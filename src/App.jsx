@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import { Layout } from './components/components.jsx'
 import { Main } from './components/components.jsx'
 import { Form } from './components/components.jsx'

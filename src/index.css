@@ -4,21 +4,14 @@
 
 :root {
   color: brown;
-  /* line-height: 1.5; */
-  /* font-weight: 400; */
-
   color-scheme: light; /*dark;*/
-  /* color: rgba(255, 255, 255, 0.87); */
-  /* background-color: #242424; */
 
-  /* font-synthesis: none; */
+  font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   --purple: 500: hsl(259, 100%, 65%);
   --red: hsl(0, 100%, 67%);
-
-
 
   --white: hsl(0, 100%, 100%);
   --grey-100: hsl(0, 0%, 94%);
@@ -29,7 +22,6 @@
 
 
 body {
-  /* background-color: rgb(212, 212, 212); */
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(-45deg, #ee5290, #ae3ce7, #23a6d5, #23d5ab);
 	background-size: 200% 200%;
@@ -45,11 +37,6 @@ small {
 
 span {
   color: hsl(259, 100%, 65%);
-}
-
-.attribution {
-  color: var(--black);
-  font-size: 0.8rem;
 }
 
 .animate {
@@ -69,27 +56,3 @@ span {
 }
 
 
-@keyframes gradient {
-	0% {
-		background-position: 0% 50%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-	100% {
-		background-position: 0% 50%;
-	}
-}
-
-/* @media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-} */
