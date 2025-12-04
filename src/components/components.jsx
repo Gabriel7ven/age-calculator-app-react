@@ -1,4 +1,19 @@
 
+export function Layout({ children }){
+  return (
+    <div className='fixed bg-transparent w-full h-screen flex flex-col'>{children}</div>
+  )
+}
+
+export function Main({children}){
+  
+  return(
+      <main className='shadow-xl/30 backdrop-blur-grayscale relative m-auto  w-[350px] relative bg-white rounded-br-[100px] p-5 sm:p-8 sm:w-125  rounded-t-2xl rounded-bl-2xl sm:min-h-[400px]'>
+        {children}
+      </main>
+  )
+}
+
 
 export function Form({children, onChangeKey}){
     return (
@@ -50,49 +65,6 @@ export function Fields({fields, isValidDate, errorMessages}){
 }
 
 
-
-export function DisplayResult({calendar = {}, key}){
-  
-  return (
-    <div className="bg-transparent mt-7 border-2 border-transparent max-w-95 h-auto text-left mt-6">
-      <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span key={key} className={`${calendar.years ? 'animate' : ''} mr-3`}> {calendar.years ? calendar.years : '--'}</span>years</p>
-      </div>
-      <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span  className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.months ? calendar.months : '--'}</span>months</p>
-      </div>
-      <div className='bg-transparent'>
-        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.days ? calendar.days : '--'}</span>days</p>
-      </div>
-    </div>
-  )
-}
-
-
-export function Main({children}){
-  
-  return(
-      <main className='shadow-xl/30 backdrop-blur-grayscale relative m-auto  w-[350px] relative bg-white rounded-br-[100px] p-5 sm:p-8 sm:w-125  rounded-t-2xl rounded-bl-2xl sm:min-h-[400px]'>
-        {children}
-      </main>
-  )
-}
-
-export function Footer(){
-  return (
-    <div className="text-xs text-center text-gray-500 mb-20 sm:mb-5">
-      <p className='text-white'>Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. </p>
-      <p className='text-white'>Coded by <a href="https://www.linkedin.com/in/gabrie7santos/" target="_blank" className='underline underline-offset-5 hover:font-semibold'>Gabriel Pereira dos Santos</a>.</p>
-    </div>
-  )
-}
-
-export function Layout({ children }){
-  return (
-    <div className='fixed bg-transparent w-full h-screen flex flex-col'>{children}</div>
-  )
-}
-
 export function SmallText(){
   return (
     <small></small>
@@ -120,3 +92,34 @@ export function Button({onSubmit}){
         </div>
     )
 }
+
+
+export function DisplayResult({calendar = {}, key}){
+  
+  return (
+    <div className="bg-transparent mt-7 border-2 border-transparent max-w-95 h-auto text-left mt-6">
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span key={key} className={`${calendar.years ? 'animate' : ''} mr-3`}> {calendar.years ? calendar.years : '--'}</span>years</p>
+      </div>
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span  className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.months ? calendar.months : '--'}</span>months</p>
+      </div>
+      <div className='bg-transparent'>
+        <p className='font-extrabold text-[55px]/16 italic text-black sm:text-6xl/18'><span className={`${calendar.years ? 'animate' : ''} mr-3`}>{calendar.days ? calendar.days : '--'}</span>days</p>
+      </div>
+    </div>
+  )
+}
+
+
+
+
+export function Footer(){
+  return (
+    <div className="text-xs text-center text-gray-500 mb-20 sm:mb-5">
+      <p className='text-white'>Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. </p>
+      <p className='text-white'>Coded by <a href="https://www.linkedin.com/in/gabrie7santos/" target="_blank" className='underline underline-offset-5 hover:font-semibold'>Gabriel Pereira dos Santos</a>.</p>
+    </div>
+  )
+}
+
