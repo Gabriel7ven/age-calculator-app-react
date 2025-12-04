@@ -38,71 +38,91 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://www.frontendmentor.io/solutions/responsive-age-calculator-app-using-react-and-tailwind-css-_l0kexi4F_)
 - Live Site URL: [Add live site URL here](https://age-calculator-gray-nu.vercel.app/)
 
 ## My process
 
 ### Built with
 
-- Semantic HTML5 markup
 - CSS custom properties
-- Flexbox
-- CSS Grid
-- Mobile-first workflow
 - [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-- [Styled Components](https://styled-components.com/) - For styles
+- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
+- [Vite](https://styled-components.com/) - Frontend build tool
 
-**Note: These are just examples. Delete this note and replace the list above with your own choices**
+
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+On this project I put in practice some relevantes concepts of React, JavaScript and Tailwind CSS, as I show in the exemples below:
 
-To see how you can add code snippets, see below:
+State management of components:
 
-```html
-<h1>Some HTML code I'm proud of</h1>
+``` js
+  const [calendar, setCalendar] = useState({})
+  const [errorMessages, seterrorMessages] = useState({})
+  const [isValidDate, setIsValidDate] = useState(true)
+  const [key, setKey] = useState(1)
 ```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
+The use of event handlers for change state from child components:
+
+``` js
+  function handleChangeKey(){
+    setKey(key+1)
+  }
 ```
+
+Date manipulation with JavaScript:
+
 ```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
+  let birthDate = new Date(year, month-1, day);
 ```
 
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
+JSX sintax and creation of components:
 
-**Note: Delete this note and the content within this section and replace with your own learnings.**
+```js
+<>
+      <Layout>
+        <Main>
+            <Form onChangeKey={handleChangeKey}>
+              <Fields 
+                fields={fields} 
+                isValidDate={isValidDate} 
+                errorMessages={errorMessages} 
+                />
+              <Button onSubmit={handleCalculateAge} />
+              <HorizontalLine />
+            </Form>
+            <DisplayResult calendar={calendar} key={key}/>
+          </Main>
+          <Footer />
+        </Layout>
+    </>
+```
+
+Tailwind CSS with conditions in template literal feature of JavaScript:
+
+```js
+className={`p-2 bg-transparent border-1 ${isValidDate ? 'border-gray-300' : 'border-red-400'} rounded-sm text-black font-extrabold hover:cursor-pointer`}
+```
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
+I want continue focusing on learning React and others frontend technologies to implement more complex features in future projects.
 
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
 
 ### Useful resources
 
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
+- [React](https://react.dev/) - All that I learned about React was in the oficial page. 
+- [Tailwind CSS](https://tailwindcss.com/) - Help me a lot with styles. The documentation is very plain, with many useful examples.
+- [Vite](https://styled-components.com/) - Here I find useful commands to create the project.
 
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
+- LinkedIn - [Gabriel Santos](https://www.linkedin.com/in/gabrie7santos/)
+- Frontend Mentor - [@Gabriel7ven](https://www.frontendmentor.io/profile/Gabriel7ven)
 
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
 
 ## Acknowledgments
 
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+I'm amazed with the learning that is possible acquire from oficial documentations. I learned a lot. And it wasn't so dificult.

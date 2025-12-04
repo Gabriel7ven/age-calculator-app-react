@@ -1,4 +1,4 @@
-import { useState, useEffect  } from 'react'
+import { useState } from 'react'
 import './App.css'
 import { Layout } from './components/components.jsx'
 import { Main } from './components/components.jsx'
@@ -43,10 +43,10 @@ export default function App() {
   const [isValidDate, setIsValidDate] = useState(true)
   const [key, setKey] = useState(1)
 
-  function handleChange(){
+  function handleChangeKey(){
     setKey(key+1)
-    // alert(key)
   }
+
   function handleCalculateAge(){ 
     let year = Number(document.getElementById('year').value);
     let month = Number(document.getElementById('month').value);
@@ -133,7 +133,7 @@ export default function App() {
     <>
       <Layout>
         <Main>
-            <Form onChangeKey={handleChange}>
+            <Form onChangeKey={handleChangeKey}>
               <Fields 
                 fields={fields} 
                 isValidDate={isValidDate} 
