@@ -125,4 +125,4 @@ I want continue focusing on learning React and others frontend technologies to i
 
 ## Acknowledgments
 
-I'm amazed with the learning that is possible acquire from oficial documentations. I learned a lot. And it wasn't so dificult.
+I'm amazed with the learning that is possible acquire from oficial documentations. I have learned a lot.
