@@ -25,7 +25,7 @@ body {
   font-family: 'Poppins', 'sans-serif';
   background: linear-gradient(-45deg, #ee5290, #ae3ce7, #23a6d5, #23d5ab);
 	background-size: 200% 200%;
-	animation: gradient 20s ease infinite;
+	animation: 3s linear 1s infinite alternate gradient;
 	height: 100vh;
 
 }
